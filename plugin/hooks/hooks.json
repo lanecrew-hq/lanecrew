@@ -1,0 +1,49 @@
+{
+  "description": "Signs of life, messages and guard rails for sessions that take part in a lanecrew batch. Every other session passes through.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [{ "type": "command", "command": "lane", "args": ["hook", "post-tool"], "timeout": 20 }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "if": "Bash(gh *)", "command": "lane", "args": ["hook", "guard", "gh"], "timeout": 20 },
+          { "type": "command", "if": "Bash(git push *)", "command": "lane", "args": ["hook", "guard", "push"], "timeout": 20 },
+          { "type": "command", "if": "Bash(git * push *)", "command": "lane", "args": ["hook", "guard", "options"], "timeout": 20 }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          { "type": "command", "if": "PowerShell(gh *)", "command": "lane", "args": ["hook", "guard", "gh"], "timeout": 20 },
+          { "type": "command", "if": "PowerShell(git push *)", "command": "lane", "args": ["hook", "guard", "push"], "timeout": 20 },
+          { "type": "command", "if": "PowerShell(git * push *)", "command": "lane", "args": ["hook", "guard", "options"], "timeout": 20 }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__merge_pull_request",
+        "hooks": [{ "type": "command", "command": "lane", "args": ["hook", "guard", "mcp"], "timeout": 20 }]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "resume|clear|compact",
+        "hooks": [{ "type": "command", "command": "lane", "args": ["hook", "session-start"], "timeout": 20 }]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [{ "type": "command", "command": "lane", "args": ["hook", "notification"], "timeout": 20 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "lane", "args": ["hook", "stop"], "timeout": 20 }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lanecrew",
+  "description": "The Claude Code side of lanecrew",
+  "owner": {
+    "name": "The lanecrew contributors"
+  },
+  "plugins": [
+    {
+      "name": "lanecrew",
+      "source": "./plugin",
+      "description": "Hooks, agents and skills for sessions that take part in a lanecrew batch"
+    }
+  ]
+}

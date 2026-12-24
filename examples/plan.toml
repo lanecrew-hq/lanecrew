@@ -1,0 +1,37 @@
+# A batch of four lanes. Copy it to .lanecrew/plan.toml, or let the orchestrator write one with you.
+# docs/configuration.md explains every key.
+
+name = "exports"
+goal = "People can take their data with them"
+measure = "the five export requests from support work without help"
+cap = 3
+
+# The order of the lanes is their priority.
+
+[[lane]]
+id = "CSV"
+title = "Export a list as CSV"
+model = "sonnet"
+owns = ["src/export/**", "tests/export/**"]
+qa = true                       # people will rely on it, so an independent tester writes tests first and judges the result
+
+[[lane]]
+id = "SETTINGS"
+title = "Remember the last export settings"
+model = "sonnet"
+owns = ["src/settings/**", "db:migrations"]
+
+[[lane]]
+id = "PDF"
+title = "Export a report as PDF"
+model = "opus"
+deps = ["CSV"]                  # it uses the export dialog that CSV builds
+owns = ["src/report/**"]
+checkpoint = "export-dialog"    # someone tries the dialog before more is built on it
+
+[[lane]]
+id = "HELP"
+title = "Explain the exports in the user guide"
+model = "haiku"
+deps = ["CSV", "PDF"]
+owns = ["docs/guide/export.md"]

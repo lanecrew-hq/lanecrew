@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lanecrew"
+dynamic = ["version"]
+description = "Run a batch of coding tasks in parallel Claude Code sessions and land them through a merge queue"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["claude-code", "agents", "orchestration", "merge-queue", "worktree"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.scripts]
+lane = "lanecrew.__main__:entry"
+
+[project.urls]
+Source = "https://github.com/lanecrew-hq/lanecrew"
+
+[tool.hatch.version]
+path = "src/lanecrew/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "examples", "plugin", ".claude-plugin", "CHANGELOG.md", "CONTRIBUTING.md"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/simulate.py" = ["E402"]  # it finds the package by itself, before it imports it
+
+[tool.ruff.lint.isort]
+known-local-folder = ["support", "test_github"]

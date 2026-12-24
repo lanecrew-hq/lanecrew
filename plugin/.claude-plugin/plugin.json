@@ -1,0 +1,9 @@
+{
+  "name": "lanecrew",
+  "description": "Hooks, agents and skills for sessions that take part in a lanecrew batch. Needs the `lane` command: see the README.",
+  "author": { "name": "The lanecrew contributors" },
+  "homepage": "https://github.com/lanecrew-hq/lanecrew",
+  "repository": "https://github.com/lanecrew-hq/lanecrew",
+  "license": "MIT",
+  "keywords": ["orchestration", "parallel", "worktree", "merge-queue"]
+}
